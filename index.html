@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая жизнь — Помощь в поиске домашних животных</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('images/фото2.jpg');
+            background-repeat: no-repeat;        
+            background-size: cover;              
+            background-position: center center;  
+            background-attachment: fixed;        
+            background-color: #f5f1eb;         
+            color: #2c3e4f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ===== ЕДИНАЯ ШАПКА ===== */
+        .header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #ffb085;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo-new {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #2a5f5b 0%, #3d7e79 100%);
+            padding: 8px 18px 8px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255,138,92,0.2);
+            border: 2px solid #ffb085;
+            transition: transform 0.2s;
+        }
+
+        .logo-new:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff8a5c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new span {
+            color: #ffd4b3;
+            font-weight: 400;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #3b5f6b;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 5px 0;
+        }
+        
+        .nav a:hover { 
+            color: #ff8a5c; 
+        }
+        
+        .nav a.active {
+            color: #ff8a5c;
+            font-weight: 600;
+            border-bottom: 2px solid #ff8a5c;
+        }
+
+        .search-top {
+            background: #f1ede8;
+            border-radius: 40px;
+            padding: 5px 10px 5px 20px;
+            display: flex;
+            flex-shrink: 0;
+        }
+        
+        .search-top input {
+            border: none;
+            background: transparent;
+            padding: 8px 5px;
+            width: 160px;
+            outline: none;
+        }
+        
+        .search-top button {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            width: 38px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== ОСТАЛЬНЫЕ СТИЛИ ===== */
+        .section-title {
+            font-size: 28px;
+            margin: 40px 0 20px;
+            border-left: 7px solid #5eb3ae;
+            padding-left: 20px;
+        }
+
+        .slider-box {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .slider-flex {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+        }
+
+        .slide-item {
+            flex: 0 0 260px;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #ffdec2;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 160px;
+            background: #d9d0c0;
+            display: block;
+            object-fit: cover;
+        }
+
+        .slide-info {
+            padding: 15px;
+        }
+
+        .animal-tag {
+            background: #d3eee8;
+            color: #1d6b64;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            padding: 9px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            background: #d9cbbc;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #ff8a5c;
+            width: 32px;
+        }
+
+        .quick-search {
+            background: white;
+            border-radius: 60px;
+            padding: 5px 5px 5px 20px;
+            display: flex;
+            align-items: center;
+            max-width: 550px;
+            margin: 30px 0 10px;
+            border: 1px solid #ffc7a2;
+        }
+
+        .quick-search input {
+            flex: 1;
+            border: none;
+            padding: 14px 5px;
+            outline: none;
+            background: transparent;
+        }
+
+        .quick-search button {
+            background: #5eb3ae;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hint {
+            color: #817f7a;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .hint span {
+            background: #f0e4d6;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-right: 6px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .fact {
+            background: white;
+            border-radius: 30px;
+            padding: 25px 10px;
+            text-align: center;
+            border: 1px solid #ffdcc4;
+        }
+
+        .fact h3 {
+            font-size: 24px;
+            color: #ff7640;
+            margin-bottom: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #f3d5bf;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 160px;
+            background: #cdc2b2;
+            object-fit: cover;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: #5eb3ae;
+            color: white;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .district {
+            font-weight: 700;
+            color: #ff7640;
+            margin-bottom: 8px;
+        }
+
+        .phone {
+            background: #f4ece3;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 8px 0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            color: #7f8f9c;
+            font-size: 13px;
+            border-top: 1px solid #f0daca;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        .search-block {
+            background: white;
+            border-radius: 35px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #ffdec2;
+        }
+
+        .search-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .field {
+            flex: 1 1 160px;
+        }
+
+        .field label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 4px;
+            color: #3b5f6b;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 30px;
+            border: 1px solid #ebd5c2;
+            background: #fdfbf9;
+        }
+
+        .search-btn {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            padding: 13px 35px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .reviews-slider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0 20px;
+            background: white;
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid #ffdec2;
+        }
+
+        .review-container {
+            flex: 1;
+            min-height: 320px;
+            position: relative;
+        }
+
+        .review-slide {
+            display: none;
+            animation: fade 0.5s ease;
+        }
+
+        .review-slide.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .review-content {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .reviewer-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 3px solid #ffb085;
+        }
+
+        .reviewer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reviewer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2a5f5b;
+            margin-bottom: 5px;
+        }
+
+        .review-date {
+            font-size: 14px;
+            color: #7f8f9c;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #3b5f6b;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-pet-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 2px solid #ff8a5c;
+        }
+
+        .review-pet-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-arrow {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #ff8a5c;
+            color: #ff8a5c;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .review-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 0 40px;
+        }
+
+        .review-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 20px;
+            background: #d9cbbc;
+            cursor: pointer;
+        }
+
+        .review-dot.active {
+            background: #ff8a5c;
+            width: 30px;
+        }
+
+        .subscribe {
+            background: #ffeada;
+            border-radius: 45px;
+            padding: 30px 35px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+
+        .subscribe-left h3 {
+            font-size: 26px;
+            color: #1e3b44;
+            margin-bottom: 5px;
+        }
+
+        .sub-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: white;
+            padding: 5px 5px 5px 20px;
+            border-radius: 60px;
+            align-items: center;
+        }
+
+        .sub-input input[type="email"] {
+            border: none;
+            padding: 12px 5px;
+            width: 210px;
+            outline: none;
+        }
+
+        .agree {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff5ec;
+            padding: 8px 15px;
+            border-radius: 40px;
+            font-size: 14px;
+        }
+
+        .sub-btn {
+            background: #5eb3ae;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .footer {
+            background: #1e3b44;
+            color: #dfeef5;
+            padding: 40px 0 20px;
+            border-radius: 40px 40px 0 0;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .footer a {
+            color: #cbdbe9;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer a:hover {
+            color: #ffb085;
+        }
+
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px 15px;
+        }
+
+        .footer-contacts div {
+            margin-bottom: 8px;
+        }
+
+        .copy {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            color: #90aab9;
+            font-size: 14px;
+            border-top: 1px solid #2e4f5c;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .facts {
+                grid-template-columns: 1fr;
+            }
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-nav {
+                justify-items: center;
+            }
+            .header-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav {
+                justify-content: center;
+            }
+            .search-top {
+                width: 100%;
+            }
+            .search-top input {
+                width: 100%;
+            }
+            .subscribe {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .sub-input {
+                width: 100%;
+                flex-direction: column;
+                padding: 15px;
+            }
+            .reviews-slider {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА - ЕДИНАЯ СТРУКТУРА -->
+    <header class="header">
+        <div class="container header-row">
+            <div class="logo">
+                <div class="logo-new">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text-new">Новая <span>жизнь</span></div>
+                </div>
+            </div>
+            
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="active">Главная</a>
+                <a href="search.html">Поиск</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Личный кабинет</a>
+                <!-- Пункт "Модератор" будет добавлен через JS только после входа -->
+                <a href="add.html">Добавить</a>
+                <a href="#reviews">Отзывы</a>
+            </nav>
+            
+            <div class="search-top">
+                <input type="text" placeholder="Быстрый поиск..." id="headerSearch">
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('headerSearch').value)">→</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- СЛАЙДЕР -->
+        <h2 class="section-title">Недавно найденные</h2>
+        <div class="slider-box">
+            <div class="slider-flex">
+                <div class="slide-item">
+                    <img src="images/фото4.webp" alt="кот">
+                    <div class="slide-info">
+                        <span class="animal-tag">Кот</span>
+                        <p>Рыжий, найден у магазина "Пятерочка"</p>
+                        <a href="pet.html?id=1" class="btn">Подробнее</a>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="images/фото6.webp" alt="собака">
+                    <div class="slide-info">
+                        <span class="animal-tag">Собака</span>
+                        <p>Девочка, розовый ошейник, в парке</p>
+                        <a href="pet.html?id=2" class="btn">Подробнее</a>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="images/фото7.webp" alt="хомяк">
+                    <div class="slide-info">
+                        <span class="animal-tag">Хомяк</span>
+                        <p>Бежал по дорожке у остановки</p>
+                        <a href="pet.html?id=3" class="btn">Подробнее</a>
+                    </div>
+                </div>
+                <div class="slide-item">
+                    <img src="images/фото43.jpg" alt="Собака">
+                    <div class="slide-info">
+                        <span class="animal-tag">Собака</span>
+                        <p>Найден в подъезде</p>
+                        <a href="pet.html?id=4" class="btn">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрый поиск -->
+        <div class="quick-search">
+            <input type="text" placeholder="Вид животного (кот, собака...)" list="animals" id="quickSearchInput">
+            <datalist id="animals">
+                <option value="Кошка">
+                <option value="Собака">
+                <option value="Хомяк">
+                <option value="Хорек">
+            </datalist>
+            <button onclick="window.location.href='search.html?type=' + encodeURIComponent(document.getElementById('quickSearchInput').value)">Поиск</button>
+        </div>
+        <div class="hint">
+            <span onclick="document.getElementById('quickSearchInput').value='кошка'">кошка</span> 
+            <span onclick="document.getElementById('quickSearchInput').value='собака'">собака</span> 
+            <span onclick="document.getElementById('quickSearchInput').value='хомяк'">хомяк</span> 
+            <span onclick="document.getElementById('quickSearchInput').value='хорек'">хорек</span> 
+        </div>
+
+        <!-- Факты -->
+        <div class="facts">
+            <div class="fact">
+                <h3>более 500</h3>
+                <p>животных нашли дом</p>
+            </div>
+            <div class="fact">
+                <h3>более 3 лет</h3>
+                <p>помогаем питомцам</p>
+            </div>
+            <div class="fact">
+                <h3>бесплатно</h3>
+                <p>все услуги</p>
+            </div>
+        </div>
+
+        <!-- Карточки -->
+        <h2 class="section-title">Найденные питомцы</h2>
+        <div class="cards">
+            <div class="pet-card" onclick="window.location.href='pet.html?id=1'">
+                <img src="images/фото4.webp" alt="котик">
+                <div class="card-info">
+                    <div class="district">Центральный р-н</div>
+                    <div class="phone">+7 (912) 345-67-89</div>
+                    <div class="card-footer">
+                        <span>12.03.2025</span>
+                        <span>зарег.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pet-card" onclick="window.location.href='pet.html?id=2'">
+                <img src="images/фото6.webp" alt="собака">
+                <div class="card-info">
+                    <div class="district">Советский р-н</div>
+                    <div class="phone">+7 (922) 111-22-33</div>
+                    <div class="card-footer">
+                        <span>10.03.2025</span>
+                        <span>незарег.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pet-card" onclick="window.location.href='pet.html?id=3'">
+                <img src="images/фото7.webp" alt="хомяк">
+                <div class="card-info">
+                    <div class="district">Ленинский р-н</div>
+                    <div class="phone">+7 (953) 444-55-66</div>
+                    <div class="card-footer">
+                        <span>09.03.2025</span>
+                        <span>зарег.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pet-card" onclick="window.location.href='pet.html?id=4'">
+                <img src="images/фото44.jpg" alt="Собака">
+                <div class="card-info">
+                    <div class="district">Октябрьский р-н</div>
+                    <div class="phone">+7 (902) 777-88-99</div>
+                    <div class="card-footer">
+                        <span>07.03.2025</span>
+                        <span>незарег.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pet-card" onclick="window.location.href='pet.html?id=5'">
+                <img src="images/фото16.webp" alt="попугай">
+                <div class="card-info">
+                    <div class="district">Железнодорожный</div>
+                    <div class="phone">+7 (960) 123-45-67</div>
+                    <div class="card-footer">
+                        <span>05.03.2025</span>
+                        <span>зарег.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pet-card" onclick="window.location.href='pet.html?id=6'">
+                <img src="images/фото47.webp" alt="Кошка">
+                <div class="card-info">
+                    <div class="district">Первомайский</div>
+                    <div class="phone">+7 (983) 555-66-77</div>
+                    <div class="card-footer">
+                        <span>04.03.2025</span>
+                        <span>незарег.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма поиска -->
+        <div class="search-block">
+            <h3 style="margin-bottom:15px;">Найти питомца</h3>
+            <div class="search-flex">
+                <div class="field">
+                    <label>Район</label>
+                    <input type="text" placeholder="например, Центральный" id="searchDistrict">
+                </div>
+                <div class="field">
+                    <label>Вид животного</label>
+                    <select id="searchType">
+                        <option value="">Любой</option>
+                        <option value="Кошка">Кошка</option>
+                        <option value="Собака">Собака</option>
+                        <option value="Хомяк">Хомяк</option>
+                        <option value="Хорек">Хорек</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Поиск по описанию</label>
+                    <input type="text" placeholder="особые приметы, порода..." id="searchKeyword">
+                </div>
+                <a href="search.html" class="search-btn">Искать</a>
+            </div>
+        </div>
+
+        <!-- ОТЗЫВЫ -->
+        <h2 class="section-title" id="reviews">Отзывы владельцев</h2>
+        <div class="reviews-slider">
+            <button class="review-arrow review-prev" onclick="changeReview(-1)">←</button>
+            <div class="review-container">
+                <div class="review-slide active">
+                    <div class="review-content">
+                        <div class="reviewer-photo">
+                            <img src="images/фото32.avif" alt="Анна">
+                        </div>
+                        <div class="reviewer-name">Анна К.</div>
+                        <div class="review-date">15.02.2025</div>
+                        <p class="review-text">«Нашли нашего Марсика через день! Огромное спасибо всем, кто откликнулся. Сайт очень удобный»</p>
+                        <div class="review-pet-photo">
+                            <img src="images/фото4.webp" alt="Найденный кот">
+                        </div>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="reviewer-photo">
+                            <img src="images/фото34.avif" alt="Дмитрий">
+                        </div>
+                        <div class="reviewer-name">Дмитрий</div>
+                        <div class="review-date">22.01.2025</div>
+                        <p class="review-text">«Пёс вернулся домой благодаря вашему сайту. Спасибо девушке, которая его нашла!»</p>
+                        <div class="review-pet-photo">
+                            <img src="images/фото6.webp" alt="Найденный пёс">
+                        </div>
+                    </div>
+                </div>
+                <div class="review-slide">
+                    <div class="review-content">
+                        <div class="reviewer-photo">
+                            <img src="images/фото33.avif" alt="Елена">
+                        </div>
+                        <div class="reviewer-name">Елена</div>
+                        <div class="review-date">05.03.2025</div>
+                        <p class="review-text">«Хомяк нашёлся через 2 дня! Спасибо большое. Очень переживали, но всё хорошо»</p>
+                        <div class="review-pet-photo">
+                            <img src="images/фото7.webp" alt="Найденный хомяк">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="review-arrow review-next" onclick="changeReview(1)">→</button>
+        </div>
+
+        <div class="review-dots">
+            <span class="review-dot active" onclick="showReview(0)"></span>
+            <span class="review-dot" onclick="showReview(1)"></span>
+            <span class="review-dot" onclick="showReview(2)"></span>
+        </div>
+
+        <!-- Подписка -->
+        <div class="subscribe">
+            <div class="subscribe-left">
+                <h3>Подписка на новости</h3>
+                <p>Будьте в курсе событий</p>
+            </div>
+            <div class="sub-input">
+                <input type="email" placeholder="Ваш e-mail" id="subscribeEmail">
+                <label class="agree">
+                    <input type="checkbox" id="subscribeAgree"> Согласие на обработку
+                </label>
+                <button class="sub-btn" onclick="subscribeNews()">Подписаться</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-contacts">
+                <div>8 (800) 123-45-67</div>
+                <div>mail@newlife.ru</div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Авторизация</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="add.html">Найдено животное</a>
+                <a href="search.html">Поиск</a>
+            </div>
+            <div class="copy">© Новая жизнь, помощь животным</div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для обновления меню в зависимости от авторизации
+        function updateMenu() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userRole = localStorage.getItem('userRole');
+            const nav = document.getElementById('mainNav');
+            
+            // Проверяем, есть ли уже пункт "Модератор"
+            let moderatorLink = document.querySelector('#mainNav a[href="orders-management.html"]');
+            
+            if (isLoggedIn && userRole === 'moderator' && !moderatorLink) {
+                // Создаем ссылку для модератора
+                const newLink = document.createElement('a');
+                newLink.href = 'orders-management.html';
+                newLink.textContent = 'Модератор';
+                // Вставляем перед "Добавить"
+                const addLink = document.querySelector('#mainNav a[href="add.html"]');
+                if (addLink) {
+                    nav.insertBefore(newLink, addLink);
+                } else {
+                    nav.appendChild(newLink);
+                }
+            } else if ((!isLoggedIn || userRole !== 'moderator') && moderatorLink) {
+                // Удаляем ссылку, если пользователь вышел или не модератор
+                moderatorLink.remove();
+            }
+            
+            // Обновляем активную ссылку
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        // Функция для слайдера отзывов
+        let currentReview = 0;
+        const reviews = document.querySelectorAll('.review-slide');
+        const dots = document.querySelectorAll('.review-dot');
+
+        function changeReview(direction) {
+            reviews[currentReview].classList.remove('active');
+            dots[currentReview].classList.remove('active');
+            currentReview += direction;
+            if (currentReview < 0) currentReview = reviews.length - 1;
+            if (currentReview >= reviews.length) currentReview = 0;
+            reviews[currentReview].classList.add('active');
+            dots[currentReview].classList.add('active');
+        }
+
+        function showReview(index) {
+            reviews[currentReview].classList.remove('active');
+            dots[currentReview].classList.remove('active');
+            currentReview = index;
+            reviews[currentReview].classList.add('active');
+            dots[currentReview].classList.add('active');
+        }
+
+        function subscribeNews() {
+            const email = document.getElementById('subscribeEmail').value;
+            const agree = document.getElementById('subscribeAgree').checked;
+            if (!email) {
+                alert('Пожалуйста, введите email');
+                return;
+            }
+            if (!agree) {
+                alert('Необходимо согласие на обработку персональных данных');
+                return;
+            }
+            alert('Спасибо за подписку!');
+            document.getElementById('subscribeEmail').value = '';
+            document.getElementById('subscribeAgree').checked = false;
+        }
+
+        // Запускаем обновление меню при загрузке
+        updateMenu();
+        
+        // Автоматическая смена отзывов
+        setInterval(function() {
+            if (reviews.length > 0) changeReview(1);
+        }, 5000);
+    </script>
+</body>
+</html>

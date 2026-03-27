@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Новая жизнь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('images/фото2.jpg');
+            background-repeat: no-repeat;        
+            background-size: cover;              
+            background-position: center center;  
+            background-attachment: fixed;        
+            background-color: #f5f1eb;         
+            color: #2c3e4f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ===== НОВЫЙ ЛОГОТИП ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-new {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #2a5f5b 0%, #3d7e79 100%);
+            padding: 8px 18px 8px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255,138,92,0.2);
+            border: 2px solid #ffb085;
+            transition: transform 0.2s;
+        }
+
+        .logo-new:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff8a5c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new span {
+            color: #ffd4b3;
+            font-weight: 400;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #ffb085;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* ===== ЕДИНОЕ МЕНЮ ===== */
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #3b5f6b;
+            font-weight: 500;
+            padding: 5px 0;
+        }
+        .nav a:hover { color: #ff8a5c; }
+        .nav a.active {
+            color: #ff8a5c;
+            font-weight: 600;
+            border-bottom: 2px solid #ff8a5c;
+        }
+
+        .search-top {
+            background: #f1ede8;
+            border-radius: 40px;
+            padding: 5px 10px 5px 20px;
+            display: flex;
+        }
+        .search-top input {
+            border: none;
+            background: transparent;
+            padding: 8px 5px;
+            width: 160px;
+            outline: none;
+        }
+        .search-top button {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            width: 38px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Карточка входа */
+        .login-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #ffdec2;
+        }
+
+        .login-title {
+            font-size: 32px;
+            color: #2a5f5b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #3b5f6b;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ebd5c2;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #ff8a5c;
+            outline: none;
+        }
+
+        .form-control.error {
+            border-color: #ff4d4d;
+            background-color: #fff0f0;
+        }
+
+        .error-message {
+            color: #ff4d4d;
+            font-size: 14px;
+            margin-top: 5px;
+            padding-left: 15px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #e06e32;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #5eb3ae;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ffdec2;
+        }
+
+        .register-link a {
+            color: #ff8a5c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #1e3b44;
+            color: #dfeef5;
+            padding: 40px 0 20px;
+            border-radius: 40px 40px 0 0;
+            margin-top: auto;
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+        .footer a {
+            color: #cbdbe9;
+            text-decoration: none;
+            line-height: 2;
+        }
+        .footer a:hover {
+            color: #ffb085;
+        }
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px 15px;
+        }
+        .footer-contacts div {
+            margin-bottom: 8px;
+        }
+        .copy {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            color: #90aab9;
+            font-size: 14px;
+            border-top: 1px solid #2e4f5c;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav {
+                justify-content: center;
+            }
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-nav {
+                justify-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <!-- НОВЫЙ ЛОГОТИП -->
+            <div class="logo">
+                <div class="logo-new">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text-new">Новая <span>жизнь</span></div>
+                </div>
+            </div>
+            
+            <!-- ЕДИНОЕ МЕНЮ -->
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="search.html">Поиск</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html" class="active">Личный кабинет</a>
+                <a href="add.html">Добавить</a>
+                <a href="index.html#reviews">Отзывы</a>
+            </nav>
+            
+            <div class="search-top">
+                <input type="text" placeholder="Искать..." id="headerSearch">
+                <button onclick="window.location.href='search.html?q=' + document.getElementById('headerSearch').value">→</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="login-card">
+            <h1 class="login-title">Вход в личный кабинет</h1>
+            
+            <form id="loginForm" onsubmit="return validateLoginForm(event)">
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" class="form-control" placeholder="veronika29122006@gmail.com" value="veronika29122006@gmail.com">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль *</label>
+                    <input type="password" id="password" class="form-control" placeholder="Введите пароль" value="12345678">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="error-message" id="loginError" style="text-align: center; margin-bottom: 15px;"></div>
+                
+                <button type="submit" class="btn">Войти</button>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="alert('Функция восстановления пароля будет доступна позже'); return false;">Восстановление пароля</a>
+                </div>
+                
+                <div class="register-link">
+                    <span>Нет аккаунта? </span>
+                    <a href="register.html">Зарегистрироваться</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-contacts">
+                <div>8 (800) 123-45-67</div>
+                <div>mail@newlife.ru</div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Авторизация</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="add.html">Найдено животное</a>
+                <a href="search.html">Поиск</a>
+            </div>
+            <div class="copy">© Новая жизнь, помощь животным</div>
+        </div>
+    </footer>
+
+    <script>
+        function validateLoginForm(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const loginError = document.getElementById('loginError');
+            
+            // Сброс ошибок
+            email.classList.remove('error');
+            password.classList.remove('error');
+            emailError.classList.remove('show');
+            passwordError.classList.remove('show');
+            loginError.classList.remove('show');
+            
+            let isValid = true;
+            
+            // Валидация email
+            if (!email.value.trim()) {
+                email.classList.add('error');
+                emailError.textContent = 'Email обязателен для заполнения';
+                emailError.classList.add('show');
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                email.classList.add('error');
+                emailError.textContent = 'Введите корректный email (пример: name@domain.ru)';
+                emailError.classList.add('show');
+                isValid = false;
+            }
+            
+            // Валидация пароля
+            if (!password.value.trim()) {
+                password.classList.add('error');
+                passwordError.textContent = 'Пароль обязателен для заполнения';
+                passwordError.classList.add('show');
+                isValid = false;
+            } else if (password.value.length < 3) {
+                password.classList.add('error');
+                passwordError.textContent = 'Пароль должен быть не менее 3 символов';
+                passwordError.classList.add('show');
+                isValid = false;
+            }
+            
+            // Если все поля валидны, проверяем логин/пароль
+            if (isValid) {
+                // Проверяем аккаунт Вероники
+                if (email.value === 'veronika29122006@gmail.com' && password.value === '12345678') {
+                    window.location.href = 'profile.html?user=veronika';
+                } 
+                // Тестовый аккаунт из задания
+                else if (email.value === 'test@gmail.com' && password.value === 'test') {
+                    window.location.href = 'profile.html';
+                }
+                else {
+                    email.classList.add('error');
+                    password.classList.add('error');
+                    loginError.textContent = 'Неверный email или пароль. Попробуйте veronika29122006@gmail.com / 12345678';
+                    loginError.classList.add('show');
+                }
+            }
+            
+            return false;
+        }
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск животных — Новая жизнь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('images/фото2.jpg');
+            background-repeat: no-repeat;        
+            background-size: cover;              
+            background-position: center center;  
+            background-attachment: fixed;        
+            background-color: #f5f1eb;         
+            color: #2c3e4f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ===== НОВЫЙ ЛОГОТИП ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-new {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #2a5f5b 0%, #3d7e79 100%);
+            padding: 8px 18px 8px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255,138,92,0.2);
+            border: 2px solid #ffb085;
+            transition: transform 0.2s;
+        }
+
+        .logo-new:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff8a5c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new span {
+            color: #ffd4b3;
+            font-weight: 400;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #ffb085;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #3b5f6b;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav a:hover { 
+            color: #ff8a5c; 
+        }
+        .nav a.active {
+            color: #ff8a5c;
+            font-weight: 600;
+        }
+
+        .search-top {
+            background: #f1ede8;
+            border-radius: 40px;
+            padding: 5px 10px 5px 20px;
+            display: flex;
+        }
+        .search-top input {
+            border: none;
+            background: transparent;
+            padding: 8px 5px;
+            width: 160px;
+            outline: none;
+        }
+        .search-top button {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            width: 38px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== СТРАНИЦА ПОИСКА ===== */
+        .main-content {
+            flex: 1;
+            padding: 40px 0;
+        }
+
+        .page-title {
+            font-size: 32px;
+            color: #2a5f5b;
+            margin-bottom: 10px;
+            border-left: 7px solid #ff8a5c;
+            padding-left: 20px;
+        }
+
+        .page-subtitle {
+            color: #7f8f9c;
+            margin-bottom: 30px;
+            padding-left: 27px;
+        }
+
+        /* Дублированная форма поиска с главной */
+        .search-block {
+            background: white;
+            border-radius: 35px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #ffdec2;
+        }
+        
+        .search-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        .field {
+            flex: 1 1 160px;
+        }
+        
+        .field label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 4px;
+            color: #3b5f6b;
+        }
+        
+        .field input, .field select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 30px;
+            border: 1px solid #ebd5c2;
+            background: #fdfbf9;
+            transition: border-color 0.2s;
+        }
+        
+        .field input:focus, .field select:focus {
+            border-color: #ff8a5c;
+            outline: none;
+        }
+        
+        .search-btn {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            padding: 13px 35px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+            border: none;
+        }
+        .search-btn:hover {
+            background: #e06e32;
+        }
+
+        /* Результаты поиска в виде таблицы */
+        .results-table {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #ffdec2;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 2fr 1fr 1fr 1.2fr 1.2fr;
+            gap: 15px;
+            padding: 20px;
+            background: #f9f5f0;
+            font-weight: 700;
+            color: #2a5f5b;
+            border-bottom: 2px solid #ffb085;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 2fr 1fr 1fr 1.2fr 1.2fr;
+            gap: 15px;
+            padding: 20px;
+            border-bottom: 1px solid #f0daca;
+            align-items: center;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .table-row:hover {
+            background: #fff9f5;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-cell img {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .brand-tag {
+            background: #f0e4d6;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        /* Пагинация */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+
+        .page-link {
+            min-width: 45px;
+            height: 45px;
+            border-radius: 45px;
+            background: white;
+            border: 1px solid #ffc7a2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #3b5f6b;
+            font-weight: 600;
+            transition: 0.2s;
+            padding: 0 15px;
+            cursor: pointer;
+        }
+
+        .page-link.active {
+            background: #ff8a5c;
+            color: white;
+            border-color: #ff8a5c;
+        }
+
+        .page-link:hover:not(.active) {
+            background: #ffeada;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #1e3b44;
+            color: #dfeef5;
+            padding: 40px 0 20px;
+            border-radius: 40px 40px 0 0;
+            margin-top: auto;
+            width: 100%;
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+        .footer a {
+            color: #cbdbe9;
+            text-decoration: none;
+            line-height: 2;
+        }
+        .footer a:hover {
+            color: #ffb085;
+        }
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px 15px;
+        }
+        .footer-contacts div {
+            margin-bottom: 8px;
+        }
+        .copy {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            color: #90aab9;
+            font-size: 14px;
+            border-top: 1px solid #2e4f5c;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .table-header, .table-row {
+                grid-template-columns: 80px 1fr 1.8fr 1fr 1fr 1fr 1.2fr;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .table-header {
+                display: none;
+            }
+            
+            .table-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                border-bottom: 2px solid #ffdec2;
+                margin-bottom: 15px;
+            }
+            
+            .table-cell {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .table-cell::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #7f8f9c;
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav {
+                justify-content: center;
+            }
+            .search-flex {
+                flex-direction: column;
+            }
+            .field {
+                width: 100%;
+            }
+            .search-btn {
+                width: 100%;
+            }
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-nav {
+                justify-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <div class="logo">
+                <div class="logo-new">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text-new">Новая <span>жизнь</span></div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="search.html" class="active">Поиск</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Личный кабинет</a>
+                <a href="add.html">Добавить</a>
+                <a href="index.html#reviews">Отзывы</a>
+            </nav>
+            <div class="search-top">
+                <input type="text" placeholder="Искать..." id="headerSearch">
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('headerSearch').value)">→</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <h1 class="page-title" id="searchTitle">Поиск животных</h1>
+        <div class="page-subtitle">Найдено объявлений: <span id="resultsCount">0</span></div>
+        
+        <div class="search-block">
+            <h3 style="margin-bottom:15px;">Уточните параметры поиска</h3>
+            <div class="search-flex">
+                <div class="field">
+                    <label>Район</label>
+                    <input placeholder="например, Центральный" id="searchDistrict">
+                </div>
+                <div class="field">
+                    <label>Вид животного</label>
+                    <select id="searchType">
+                        <option value="">Любой</option>
+                        <option value="Кошка">Кошка</option>
+                        <option value="Собака">Собака</option>
+                        <option value="Хомяк">Хомяк</option>
+                        <option value="Хорек">Хорек</option>
+                        <option value="Попугай">Попугай</option>
+                        <option value="Кролик">Кролик</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Поиск по описанию</label>
+                    <input placeholder="особые приметы, порода..." id="searchKeyword">
+                </div>
+                <button class="search-btn" onclick="applyFilters()">Искать</button>
+            </div>
+        </div>
+
+        <div class="results-table" id="resultsTable">
+            <div class="table-header">
+                <div>Фото</div>
+                <div>Вид</div>
+                <div>Описание</div>
+                <div>Клеймо</div>
+                <div>Район</div>
+                <div>Дата</div>
+                <div>Телефон</div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <span class="page-link active">1</span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-contacts">
+                <div>8 (800) 123-45-67</div>
+                <div>mail@newlife.ru</div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Авторизация</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="add.html">Найдено животное</a>
+                <a href="search.html">Поиск</a>
+            </div>
+            <div class="copy">© Новая жизнь, помощь животным</div>
+        </div>
+    </footer>
+
+    <script>
+        // Стандартные объявления
+        const standardPets = [
+            {
+                id: 1,
+                photo: 'images/фото4.webp',
+                type: 'Кошка',
+                description: 'Рыжий кот, найден у магазина "Пятерочка", пушистый, ласковый',
+                brand: 'Нет',
+                district: 'Центральный',
+                date: '11.03.2026',
+                phone: '+7 (912) 345-67-89'
+            },
+            {
+                id: 2,
+                photo: 'images/фото6.webp',
+                type: 'Собака',
+                description: 'Девочка, ошейник розовый, найдена в парке, очень дружелюбная',
+                brand: 'ABC123',
+                district: 'Советский',
+                date: '10.03.2026',
+                phone: '+7 (922) 111-22-33'
+            },
+            {
+                id: 3,
+                photo: 'images/фото7.webp',
+                type: 'Хомяк',
+                description: 'Сирийский хомяк, бегал по коридору в подъезде',
+                brand: 'Нет',
+                district: 'Ленинский',
+                date: '09.03.2026',
+                phone: '+7 (953) 444-55-66'
+            },
+            {
+                id: 4,
+                photo: 'images/фото42.jpg',
+                type: 'Собака',
+                description: 'Сидел у дороги',
+                brand: 'Нет',
+                district: 'Октябрьский',
+                date: '08.03.2026',
+                phone: '+7 (902) 777-88-99'
+            },
+            {
+                id: 5,
+                photo: 'images/фото16.webp',
+                type: 'Попугай',
+                description: 'Волнистый попугай, голубой, ручной, найден на балконе',
+                brand: 'Кольцо №7',
+                district: 'Железнодорожный',
+                date: '07.03.2026',
+                phone: '+7 (960) 123-45-67'
+            },
+            {
+                id: 6,
+                photo: 'images/фото47.webp',
+                type: 'Кошка',
+                description: 'Кошка сфинкс, найден во дворе',
+                brand: 'Нет',
+                district: 'Первомайский',
+                date: '06.03.2026',
+                phone: '+7 (983) 555-66-77'
+            },
+            {
+                id: 7,
+                photo: 'images/фото51.webp',
+                type: 'Кошка',
+                description: 'Черная кошка, найдена на остановке, очень худая',
+                brand: 'Нет',
+                district: 'Центральный',
+                date: '05.03.2026',
+                phone: '+7 (912) 888-99-00'
+            },
+            {
+                id: 8,
+                photo: 'images/фото53.jpeg',
+                type: 'Собака',
+                description: 'Такса, найдена у подъезда, была голодная',
+                brand: 'XYZ789',
+                district: 'Советский',
+                date: '04.03.2026',
+                phone: '+7 (922) 333-44-55'
+            },
+            {
+                id: 9,
+                photo: 'images/фото56.jpg',
+                type: 'Собака',
+                description: 'Собака, найден в подъезде',
+                brand: 'Нет',
+                district: 'Октябрьский',
+                date: '03.03.2026',
+                phone: '+7 (902) 777-11-22'
+            },
+            {
+                id: 10,
+                photo: 'images/фото59.jpg',
+                type: 'Хомяк',
+                description: 'Джунгарский хомяк, найден в магазине',
+                brand: 'Нет',
+                district: 'Ленинский',
+                date: '02.03.2026',
+                phone: '+7 (953) 444-77-88'
+            }
+        ];
+
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                type: params.get('type') || '',
+                q: params.get('q') || ''
+            };
+        }
+
+        function getAllPets() {
+            const standard = [...standardPets];
+            const newPets = JSON.parse(localStorage.getItem('announcements')) || [];
+            const activeNewPets = newPets.filter(pet => pet.status === 'active' || pet.status === 'moderation');
+            return [...standard, ...activeNewPets];
+        }
+
+        function filterPets() {
+            const params = getUrlParams();
+            const allPets = getAllPets();
+            let filtered = [...allPets];
+            
+            if (params.type) {
+                const searchType = params.type.toLowerCase();
+                filtered = filtered.filter(pet => 
+                    pet.type.toLowerCase().includes(searchType) || 
+                    (searchType === 'кот' && pet.type === 'Кошка') ||
+                    (searchType === 'кошка' && pet.type === 'Кошка')
+                );
+            }
+            
+            if (params.q) {
+                const searchText = params.q.toLowerCase();
+                filtered = filtered.filter(pet => 
+                    pet.type.toLowerCase().includes(searchText) ||
+                    (pet.description && pet.description.toLowerCase().includes(searchText)) ||
+                    (pet.district && pet.district.toLowerCase().includes(searchText))
+                );
+            }
+            
+            return filtered;
+        }
+
+        function displayResults() {
+            const filtered = filterPets();
+            const resultsTable = document.getElementById('resultsTable');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = filtered.length;
+            
+            const header = resultsTable.querySelector('.table-header');
+            resultsTable.innerHTML = '';
+            resultsTable.appendChild(header);
+            
+            filtered.forEach(pet => {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.setAttribute('onclick', `window.location.href='pet.html?id=${pet.id}'`);
+                
+                row.innerHTML = `
+                    <div class="table-cell" data-label="Фото">
+                        <img src="${pet.photo || pet.photos?.[0] || 'images/placeholder.jpg'}" alt="${pet.type}">
+                    </div>
+                    <div class="table-cell" data-label="Вид">${pet.type}</div>
+                    <div class="table-cell" data-label="Описание">${pet.description || 'Без описания'}</div>
+                    <div class="table-cell" data-label="Клеймо"><span class="brand-tag">${pet.brand || 'Нет'}</span></div>
+                    <div class="table-cell" data-label="Район">${pet.district || 'Не указан'}</div>
+                    <div class="table-cell" data-label="Дата">${pet.date || 'Не указана'}</div>
+                    <div class="table-cell" data-label="Телефон">${pet.phone || 'Не указан'}</div>
+                `;
+                
+                resultsTable.appendChild(row);
+            });
+            
+            if (filtered.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'table-row';
+                noResults.style.cssText = 'justify-content: center; text-align: center; padding: 40px;';
+                noResults.innerHTML = '<div class="table-cell" colspan="7">Ничего не найдено. Попробуйте изменить параметры поиска.</div>';
+                resultsTable.appendChild(noResults);
+            }
+            
+            const params = getUrlParams();
+            if (params.type) {
+                document.getElementById('searchType').value = 
+                    params.type.charAt(0).toUpperCase() + params.type.slice(1).toLowerCase();
+            }
+            if (params.q) {
+                document.getElementById('searchKeyword').value = params.q;
+            }
+        }
+
+        function applyFilters() {
+            const type = document.getElementById('searchType').value;
+            const keyword = document.getElementById('searchKeyword').value;
+            const district = document.getElementById('searchDistrict').value;
+            
+            let url = 'search.html?';
+            if (type) url += `type=${encodeURIComponent(type)}&`;
+            if (keyword) url += `q=${encodeURIComponent(keyword)}&`;
+            if (district) url += `q=${encodeURIComponent(district)}&`;
+            
+            window.location.href = url;
+        }
+
+        window.onload = displayResults;
+    </script>
+</body>
+</html>

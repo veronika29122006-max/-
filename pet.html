@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка животного — Новая жизнь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('images/фото2.jpg');
+            background-repeat: no-repeat;        
+            background-size: cover;              
+            background-position: center center;  
+            background-attachment: fixed;        
+            background-color: #f5f1eb;         
+            color: #2c3e4f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-new {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #2a5f5b 0%, #3d7e79 100%);
+            padding: 8px 18px 8px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255,138,92,0.2);
+            border: 2px solid #ffb085;
+            transition: transform 0.2s;
+        }
+
+        .logo-new:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff8a5c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-text-new span {
+            color: #ffd4b3;
+            font-weight: 400;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 3px solid #ffb085;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #3b5f6b;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 5px 0;
+        }
+        .nav a:hover { 
+            color: #ff8a5c; 
+        }
+        .nav a.active {
+            color: #ff8a5c;
+            font-weight: 600;
+            border-bottom: 2px solid #ff8a5c;
+        }
+
+        .search-top {
+            background: #f1ede8;
+            border-radius: 40px;
+            padding: 5px 10px 5px 20px;
+            display: flex;
+        }
+        .search-top input {
+            border: none;
+            background: transparent;
+            padding: 8px 5px;
+            width: 160px;
+            outline: none;
+        }
+        .search-top button {
+            background: #ff8a5c;
+            border: none;
+            color: white;
+            width: 38px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 0;
+        }
+
+        .back-link {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .back-link a {
+            color: #ff8a5c;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid #ffdec2;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .pet-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .pet-type-badge {
+            background: #d3eee8;
+            color: #1d6b64;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .pet-status {
+            background: #ff8a5c;
+            color: white;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1/1;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 3px solid #ffb085;
+            box-shadow: 0 10px 25px rgba(255,138,92,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-section {
+            background: #f9f5f0;
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid #ffdec2;
+        }
+
+        .info-section h2 {
+            color: #2a5f5b;
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff8a5c;
+            padding-left: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px dashed #ebd5c2;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #7f8f9c;
+            width: 140px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #2c3e4f;
+            font-weight: 500;
+        }
+
+        .brand-highlight {
+            background: #fff0e6;
+            color: #ff7640;
+            padding: 4px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            border: 2px solid #ffb085;
+            margin-top: 20px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff0e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff8a5c;
+        }
+
+        .contact-text {
+            font-weight: 600;
+            color: #2a5f5b;
+        }
+
+        .contact-text small {
+            display: block;
+            font-weight: 400;
+            color: #7f8f9c;
+        }
+
+        .description {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #ffdec2;
+            line-height: 1.8;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #ff8a5c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e06e32;
+        }
+
+        .btn-secondary {
+            background: #5eb3ae;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4a9e99;
+        }
+
+        .footer {
+            background: #1e3b44;
+            color: #dfeef5;
+            padding: 40px 0 20px;
+            border-radius: 40px 40px 0 0;
+            margin-top: auto;
+            width: 100%;
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+        .footer a {
+            color: #cbdbe9;
+            text-decoration: none;
+            line-height: 2;
+        }
+        .footer a:hover {
+            color: #ffb085;
+        }
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px 15px;
+        }
+        .footer-contacts div {
+            margin-bottom: 8px;
+        }
+        .copy {
+            grid-column: 1/-1;
+            text-align: center;
+            margin-top: 30px;
+            color: #90aab9;
+            font-size: 14px;
+            border-top: 1px solid #2e4f5c;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+            .header-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav {
+                justify-content: center;
+            }
+            .pet-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-nav {
+                justify-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <div class="logo">
+                <div class="logo-new">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text-new">Новая <span>жизнь</span></div>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="search.html">Поиск</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Личный кабинет</a>
+                <a href="orders-management.html">Модератор</a>
+                <a href="add.html">Добавить</a>
+                <a href="index.html#reviews">Отзывы</a>
+            </nav>
+            
+            <div class="search-top">
+                <input type="text" placeholder="Искать..." id="headerSearch">
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('headerSearch').value)">→</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="back-link">
+            <a href="search.html">← Вернуться к результатам поиска</a>
+        </div>
+
+        <div class="pet-card" id="petCard">
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-contacts">
+                <div>8 (800) 123-45-67</div>
+                <div>mail@newlife.ru</div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Авторизация</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="add.html">Найдено животное</a>
+                <a href="search.html">Поиск</a>
+            </div>
+            <div class="copy">© Новая жизнь, помощь животным</div>
+        </div>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const petId = urlParams.get('id'); 
+
+        const standardPets = {
+            '1': {
+                type: 'Кошка',
+                status: 'Активное объявление',
+                photos: ['images/фото4.webp', 'images/фото35.jpg', 'images/фото36.jpg'],
+                district: 'Центральный р-н',
+                date: '11 марта 2026',
+                brand: 'Отсутствует',
+                finderName: 'Екатерина',
+                phone: '+7 (912) 345-67-89',
+                email: 'ekaterina@example.ru',
+                description: 'Рыжий кот, примерно 2-3 года. Найден около магазина "Пятерочка" на улице Советской. Очень ласковый, мурлыкает, сразу пошел на руки. Был без ошейника, но выглядит ухоженным, видимо, домашний. Особые приметы: белое пятно на груди.'
+            },
+            '2': {
+                type: 'Собака',
+                status: 'Активное объявление',
+                photos: ['images/фото6.webp', 'images/фото37.jpeg', 'images/фото38.jpeg'],
+                district: 'Советский р-н',
+                date: '10 марта 2026',
+                brand: 'ABC123',
+                finderName: 'Дмитрий',
+                phone: '+7 (922) 111-22-33',
+                email: 'dmitry@example.ru',
+                description: 'Девочка, розовый ошейник, найдена в парке. Очень дружелюбная, знает команды. Видимо, потерялась недавно, так как выглядит ухоженной.'
+            },
+            '3': {
+                type: 'Хомяк',
+                status: 'Активное объявление',
+                photos: ['images/фото7.webp', 'images/фото39.webp', 'images/фото40.jpg'],
+                district: 'Ленинский р-н',
+                date: '9 марта 2026',
+                brand: 'Нет',
+                finderName: 'Ольга',
+                phone: '+7 (953) 444-55-66',
+                email: 'olga@example.ru',
+                description: 'Сирийский хомяк, бегал по коридору в подъезде. Очень активный, здоровый. Посажен в временную клетку.'
+            },
+            '4': {
+                type: 'Собака',
+                status: 'Активное объявление',
+                photos: ['images/фото44.jpg', 'images/фото42.jpg', 'images/фото43.jpg'],
+                district: 'Октябрьский р-н',
+                date: '8 марта 2026',
+                brand: 'Нет',
+                finderName: 'Алексей',
+                phone: '+7 (902) 777-88-99',
+                email: 'aleksey@example.ru',
+                description: 'Собака, сидел у дороги'
+            },
+            '5': {
+                type: 'Попугай',
+                status: 'Активное объявление',
+                photos: ['images/фото16.webp', 'images/фото45.jpg', 'images/фото46.webp'],
+                district: 'Железнодорожный',
+                date: '7 марта 2026',
+                brand: 'Кольцо №7',
+                finderName: 'Ирина',
+                phone: '+7 (960) 123-45-67',
+                email: 'irina@example.ru',
+                description: 'Волнистый попугай, голубой, ручной, найден на балконе.'
+            },
+            '6': {
+                type: 'Кошка',
+                status: 'Активное объявление',
+                photos: ['images/фото47.webp', 'images/фото48.webp', 'images/фото49.webp'],
+                district: 'Первомайский',
+                date: '6 марта 2026',
+                brand: 'Нет',
+                finderName: 'Сергей',
+                phone: '+7 (983) 555-66-77',
+                email: 'sergey@example.ru',
+                description: 'Кошка, найдена во дворе.'
+            },
+            '7': {
+                type: 'Кошка',
+                status: 'Активное объявление',
+                photos: ['images/фото50.webp', 'images/фото51.webp', 'images/фото52.webp'],
+                district: 'Центральный',
+                date: '5 марта 2026',
+                brand: 'Нет',
+                finderName: 'Анна',
+                phone: '+7 (912) 888-99-00',
+                email: 'anna@example.ru',
+                description: 'Черная кошка, найдена на остановке, очень худая.'
+            },
+            '8': {
+                type: 'Собака',
+                status: 'Активное объявление',
+                photos: ['images/фото53.jpeg', 'images/фото54.webp', 'images/фото55.webp'],
+                district: 'Советский',
+                date: '4 марта 2026',
+                brand: 'XYZ789',
+                finderName: 'Михаил',
+                phone: '+7 (922) 333-44-55',
+                email: 'mikhail@example.ru',
+                description: 'Такса, найдена у подъезда, была голодная.'
+            },
+            '9': {
+                type: 'Собака',
+                status: 'Активное объявление',
+                photos: ['images/фото56.jpg', 'images/фото57.jpg', 'images/фото58.jpg'],
+                district: 'Октябрьский',
+                date: '3 марта 2026',
+                brand: 'Нет',
+                finderName: 'Елена',
+                phone: '+7 (902) 777-11-22',
+                email: 'elena@example.ru',
+                description: 'Собака, найдена в подъезде.'
+            },
+            '10': {
+                type: 'Хомяк',
+                status: 'Активное объявление',
+                photos: ['images/фото59.jpg', 'images/фото60.jpg', 'images/фото61.jpg'],
+                district: 'Ленинский',
+                date: '2 марта 2026',
+                brand: 'Нет',
+                finderName: 'Татьяна',
+                phone: '+7 (953) 444-77-88',
+                email: 'tatiana@example.ru',
+                description: 'Джунгарский хомяк, найден в магазине.'
+            }
+        };
+
+        function findPet(id) {
+            if (standardPets[id]) {
+                return standardPets[id];
+            }
+            
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            const pet = announcements.find(p => p.id == id);
+            
+            if (pet) {
+                const statusText = {
+                    'moderation': 'На модерации',
+                    'active': 'Активно',
+                    'found': 'Найдено',
+                    'archive': 'В архиве'
+                };
+                
+                return {
+                    type: pet.type,
+                    status: statusText[pet.status] || 'На модерации',
+                    photos: pet.photos || ['images/placeholder.jpg', 'images/placeholder.jpg', 'images/placeholder.jpg'],
+                    district: pet.district,
+                    date: pet.date,
+                    brand: pet.brand || 'Нет',
+                    finderName: 'Пользователь',
+                    phone: pet.phone,
+                    email: pet.email,
+                    description: pet.description
+                };
+            }
+            
+            return standardPets['1'];
+        }
+
+        const pet = findPet(petId);
+
+        function renderPetCard() {
+            const card = document.getElementById('petCard');
+            
+            card.innerHTML = `
+                <div class="pet-header">
+                    <span class="pet-type-badge">${pet.type}</span>
+                    <span class="pet-status">${pet.status}</span>
+                </div>
+
+                <div class="photo-gallery">
+                    <div class="gallery-item">
+                        <img src="${pet.photos[0]}" alt="${pet.type} фото 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="${pet.photos[1]}" alt="${pet.type} фото 2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="${pet.photos[2]}" alt="${pet.type} фото 3">
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-section">
+                        <h2>О животном</h2>
+                        <div class="info-row">
+                            <span class="info-label">Вид</span>
+                            <span class="info-value">${pet.type}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Район</span>
+                            <span class="info-value">${pet.district}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Дата находки</span>
+                            <span class="info-value">${pet.date}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Клеймо/чип</span>
+                            <span class="info-value"><span class="brand-highlight">${pet.brand}</span></span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Кто нашел</h2>
+                        <div class="contact-card">
+                            <div class="contact-row">
+                                <div class="contact-text">
+                                    Имя нашедшего
+                                    <small>${pet.finderName}</small>
+                                </div>
+                            </div>
+                            <div class="contact-row">
+                                <div class="contact-text">
+                                    Контактный телефон
+                                    <small>${pet.phone}</small>
+                                </div>
+                            </div>
+                            <div class="contact-row">
+                                <div class="contact-text">
+                                    E-mail
+                                    <small>${pet.email}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="description">
+                    <h2 style="color: #2a5f5b; margin-bottom: 15px;">Дополнительная информация</h2>
+                    <p>${pet.description}</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">На главную</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='search.html'">К списку животных</button>
+                </div>
+            `;
+
+            document.title = `${pet.type} — Карточка животного | Новая жизнь`;
+        }
+
+        renderPetCard();
+    </script>
+</body>
+</html>
